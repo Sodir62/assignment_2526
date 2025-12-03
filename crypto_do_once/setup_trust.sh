@@ -144,7 +144,41 @@ keytool -importcert \
 
 echo "8. Creating truststores..."
 
-# keytool -importcert \
+# Create CA (Intermediate) truststore
+keytool -importcert \
+    -alias "$ROOT_CA_ALIAS" \
+    -file root_ca.crt \
+    -keystore cauth_truststore.p12 \
+    -storepass "$TRUSTSTORE_PASSWORD" \
+    -storetype PKCS12 \
+    -noprompt
+
+# Create SP truststore
+keytool -importcert \
+    -alias "$ROOT_CA_ALIAS" \
+    -file root_ca.crt \
+    -keystore sp_truststore.p12 \
+    -storepass "$TRUSTSTORE_PASSWORD" \
+    -storetype PKCS12 \
+    -noprompt
+
+# Create HO truststore
+keytool -importcert \
+    -alias "$ROOT_CA_ALIAS" \
+    -file root_ca.crt \
+    -keystore ho_truststore.p12 \
+    -storepass "$TRUSTSTORE_PASSWORD" \
+    -storetype PKCS12 \
+    -noprompt
+
+# Create CO truststore
+keytool -importcert \
+    -alias "$ROOT_CA_ALIAS" \
+    -file root_ca.crt \
+    -keystore co_truststore.p12 \
+    -storepass "$TRUSTSTORE_PASSWORD" \
+    -storetype PKCS12 \
+    -noprompt
 
 ###########################################
 # Cleanup
