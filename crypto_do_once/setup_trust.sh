@@ -110,7 +110,9 @@ keytool -gencert \
     -infile server.csr \
     -outfile server.crt \
     -validity "$VALIDITY_DAYS" \
-    -ext SubjectAlternativeName=IP:$SERVER_CN
+    -ext SubjectAlternativeName=IP:$SERVER_CN \
+    -ext BasicConstraints:critical=ca:true,pathlen:0 \
+    -ext KeyUsage:critical=keyCertSign,cRLSign,digitalSignature,keyEncipherment
 
 ###########################################
 # 6. Import Root CA certificate into server keystore
